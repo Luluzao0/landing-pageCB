@@ -6,14 +6,76 @@ export type Service = {
   highlights: string[];
 };
 
+export type InstagramPillar = {
+  tag: string;
+  title: string;
+  format: string;
+  description: string;
+  objective: string;
+};
+
 export const clinic = {
   doctorName: "Dra. Clarisse Braide",
   specialty: "Pediatria e Alergia/Imunologia Infantil",
   crm: "CRM-BA 10578 | RQE 6326",
   city: "Salvador - BA",
+  instagramHandle: "@dra.clarissebraide",
+  instagramUrl: "https://www.instagram.com/dra.clarissebraide/",
+  instagramFocus:
+    "Conteúdo educativo sobre pediatria, desenvolvimento infantil, alergias e rotina de cuidado com linguagem acolhedora para famílias.",
   whatsapp: "+55 71 99999-9999",
   email: "contato@draclarissebraide.com.br",
 };
+
+export const instagramPillars: InstagramPillar[] = [
+  {
+    tag: "Autoridade",
+    title: "Ciência por trás do cuidado",
+    format: "Post fixo e carrossel técnico",
+    description:
+      "Conteúdo sobre medicina baseada em evidências, atendimento individualizado e cuidado transgeracional.",
+    objective: "Reforçar autoridade médica e posicionamento premium.",
+  },
+  {
+    tag: "Educativo",
+    title: "Primeiros 1000 dias",
+    format: "Carrossel educativo",
+    description:
+      "Temas recorrentes: nutrição, sono e estímulo cognitivo com orientação prática para pais.",
+    objective: "Aumentar salvamentos, compartilhamentos e intenção de consulta.",
+  },
+  {
+    tag: "Experiência",
+    title: "Refúgio para a família",
+    format: "Reels e bastidores",
+    description:
+      "Mostra da experiência no consultório, acolhimento, rotina e diferenciais do atendimento.",
+    objective: "Gerar percepção de valor e diferenciação na região.",
+  },
+  {
+    tag: "Prova Social",
+    title: "Histórias que transformam",
+    format: "Depoimentos e stories",
+    description:
+      "Feedbacks de famílias com foco em confiança, segurança e evolução clínica da criança.",
+    objective: "Reduzir objeção e acelerar decisão de agendamento.",
+  },
+];
+
+export const commercialHighlights = [
+  {
+    title: "Consulta com plano prático",
+    text: "Ao final da consulta, a família sai com condutas claras para aplicar no dia a dia.",
+  },
+  {
+    title: "Especialidade em alergia e imunologia",
+    text: "Investigação direcionada para sintomas respiratórios, cutâneos e alimentares recorrentes.",
+  },
+  {
+    title: "Atendimento humanizado",
+    text: "Escuta ativa, linguagem simples e acompanhamento próximo para reduzir ansiedade dos pais.",
+  },
+];
 
 export const services: Service[] = [
   {

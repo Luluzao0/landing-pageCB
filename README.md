@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Landing Page Pediátrica - Next.js
 
-## Getting Started
+Projeto Next.js com foco em:
 
-First, run the development server:
+- Landing page principal de alta conversão para pediatria
+- Estrutura SEO para ranqueamento orgânico
+- Estrutura comercial para campanhas de tráfego pago
+
+## Rodar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Rotas principais
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Site orgânico
 
-## Learn More
+- `/` (home principal)
+- `/especialidades/puericultura`
+- `/especialidades/alergia-imunologia-infantil`
+- `/especialidades/introducao-alimentar`
+- `/guias`
+- `/guias/alergia-alimentar-infantil`
+- `/guias/introducao-alimentar-sem-stress`
+- `/guias/sono-infantil-rotina-saudavel`
 
-To learn more about Next.js, take a look at the following resources:
+### Comercial e tráfego pago
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/consulta-pediatra`
+- `/campanhas/meta-puericultura`
+- `/campanhas/google-alergia-infantil`
+- `/obrigado`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## SEO técnico
 
-## Deploy on Vercel
+- `src/app/sitemap.ts`
+- `src/app/robots.ts`
+- Metadata por página e Schema JSON-LD na home
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Captação e rastreio
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Formulário com captura de UTM em `src/components/lead-capture-form.tsx`
+- Endpoint de recebimento de lead em `src/app/api/lead/route.ts`
+
+## Documentação estratégica
+
+- `docs/seo-rankeamento-web.md`
+- `docs/estrutura-comercial-trafego-pago.md`
+
+## Build e qualidade
+
+```bash
+npm run lint
+npm run build
+```
