@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import { defaultOgImage, defaultSeoDescription, siteName, siteUrl } from "@/lib/seo";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://draclarissebraide.com.br"),
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  authors: [{ name: "Dra. Clarisse Braide" }],
+  creator: "Dra. Clarisse Braide",
+  publisher: "Dra. Clarisse Braide",
+  category: "healthcare",
   title: {
     default: "Dra. Clarisse Braide | Pediatria Humanizada",
     template: "%s | Dra. Clarisse Braide",
   },
-  description:
-    "Landing page oficial da Dra. Clarisse Braide com foco em puericultura, alergia e imunologia infantil. Atendimento pediátrico acolhedor e baseado em evidências.",
+  description: defaultSeoDescription,
   keywords: [
     "pediatra em Salvador",
+    "pediatra particular em Salvador",
     "pediatria humanizada",
     "alergia infantil",
     "imunologia infantil",
@@ -19,18 +26,36 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Dra. Clarisse Braide | Pediatria Humanizada",
-    description:
-      "Cuidado pediátrico de excelência com escuta ativa, medicina baseada em evidências e acolhimento para toda a família.",
-    url: "https://draclarissebraide.com.br",
-    siteName: "Dra. Clarisse Braide",
+    description: defaultSeoDescription,
+    url: siteUrl,
+    siteName,
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: "Dra. Clarisse Braide - Pediatria em Salvador",
+      },
+    ],
     locale: "pt_BR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Dra. Clarisse Braide | Pediatria Humanizada",
-    description:
-      "Atendimento pediátrico com foco em prevenção, alergia/imunologia infantil e desenvolvimento saudável.",
+    description: defaultSeoDescription,
+    images: [defaultOgImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 

@@ -17,6 +17,8 @@ export default function PuericulturaPage() {
       category="Especialidade Pediátrica"
       title="Puericultura em Salvador: acompanhamento preventivo completo"
       description="A puericultura é a base da pediatria preventiva. Acompanhamos crescimento, desenvolvimento neuropsicomotor, sono, alimentação e vacinação para que cada fase da infância seja vivida com segurança."
+      canonicalPath="/especialidades/puericultura"
+      keywords={["puericultura em Salvador", "consulta pediatra bebe", "pediatra preventiva"]}
       bullets={[
         "Consultas periódicas com avaliação física e comportamental",
         "Roteiro individual de marcos do desenvolvimento infantil",

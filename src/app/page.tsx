@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { JsonLd } from "@/components/json-ld";
 import { LeadCaptureForm } from "@/components/lead-capture-form";
 import {
   clinic,
@@ -10,6 +11,7 @@ import {
   services,
   testimonials,
 } from "@/lib/content";
+import { faqSchema, physicianSchema, websiteSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Pediatra em Salvador | Consulta Infantil Humanizada",
@@ -20,50 +22,12 @@ export const metadata: Metadata = {
   },
 };
 
-const physicianSchema = {
-  "@context": "https://schema.org",
-  "@type": "Physician",
-  name: clinic.doctorName,
-  medicalSpecialty: ["Pediatrics", "Allergy and Immunology"],
-  areaServed: clinic.city,
-  email: clinic.email,
-  telephone: clinic.whatsapp,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Salvador",
-    addressRegion: "BA",
-    addressCountry: "BR",
-  },
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
-};
-
 export default function Home() {
   return (
     <div className="site-background min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(physicianSchema),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema),
-        }}
-      />
+      <JsonLd data={physicianSchema} />
+      <JsonLd data={websiteSchema} />
+      <JsonLd data={faqSchema(faqs)} />
 
       <header className="sticky top-0 z-50 border-b border-[rgba(13,27,42,0.07)] glass-nav">
         <div className="section-shell flex items-center justify-between py-4">

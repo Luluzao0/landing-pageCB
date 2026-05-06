@@ -1,9 +1,14 @@
 import Link from "next/link";
 
+import { JsonLd } from "@/components/json-ld";
+import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
+
 type ServicePageShellProps = {
   category: string;
   title: string;
   description: string;
+  canonicalPath: string;
+  keywords: string[];
   bullets: string[];
   ctaLabel: string;
   faq: Array<{ question: string; answer: string }>;
@@ -13,12 +18,31 @@ export function ServicePageShell({
   category,
   title,
   description,
+  canonicalPath,
+  keywords,
   bullets,
   ctaLabel,
   faq,
 }: ServicePageShellProps) {
   return (
     <main className="site-background min-h-screen pb-16">
+      <JsonLd
+        data={articleSchema({
+          title,
+          description,
+          path: canonicalPath,
+          keywords,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Inicio", path: "/" },
+          { name: "Especialidades", path: "/#especialidades" },
+          { name: title, path: canonicalPath },
+        ])}
+      />
+      <JsonLd data={faqSchema(faq)} />
+
       <section className="section-shell py-14 md:py-20">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--brand-600)]">{category}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight text-[var(--ink-strong)] md:text-6xl">

@@ -17,6 +17,8 @@ export default function AlergiaImunologiaPage() {
       category="Especialidade Pediátrica"
       title="Alergia e imunologia infantil: diagnóstico preciso e tratamento seguro"
       description="Atendimento especializado para crianças com rinite, asma, dermatite atópica, urticária e alergias alimentares. A proposta combina investigação clínica cuidadosa com plano terapêutico baseado em evidências."
+      canonicalPath="/especialidades/alergia-imunologia-infantil"
+      keywords={["alergia infantil em Salvador", "imunologia infantil", "alergista pediatrico"]}
       bullets={[
         "Análise completa da história clínica e fatores desencadeantes",
         "Plano de controle de sintomas com orientação para casa e escola",

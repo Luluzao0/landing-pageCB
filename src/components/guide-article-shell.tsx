@@ -1,14 +1,34 @@
 import Link from "next/link";
 
+import { JsonLd } from "@/components/json-ld";
 import type { Guide } from "@/lib/guides";
+import { articleSchema, breadcrumbSchema } from "@/lib/seo";
 
 type GuideArticleShellProps = {
   guide: Guide;
 };
 
 export function GuideArticleShell({ guide }: GuideArticleShellProps) {
+  const path = `/guias/${guide.slug}`;
+
   return (
     <main className="site-background min-h-screen pb-16">
+      <JsonLd
+        data={articleSchema({
+          title: guide.title,
+          description: guide.description,
+          path,
+          keywords: guide.keywords,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Inicio", path: "/" },
+          { name: "Guias", path: "/guias" },
+          { name: guide.title, path },
+        ])}
+      />
+
       <article className="section-shell py-14 md:py-20">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--brand-600)]">
           Guia clínico para famílias

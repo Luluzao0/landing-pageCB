@@ -1,11 +1,21 @@
 import Link from "next/link";
 
-export default function ObrigadoPage({
+export const metadata = {
+  title: "Solicitacao recebida",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default async function ObrigadoPage({
   searchParams,
 }: {
-  searchParams: { origem?: string };
+  searchParams: Promise<{ origem?: string | string[] }>;
 }) {
-  const origem = searchParams.origem ? decodeURIComponent(searchParams.origem) : "site";
+  const params = await searchParams;
+  const origemParam = Array.isArray(params.origem) ? params.origem[0] : params.origem;
+  const origem = origemParam ? decodeURIComponent(origemParam) : "site";
 
   return (
     <main className="site-background flex min-h-screen items-center py-10">

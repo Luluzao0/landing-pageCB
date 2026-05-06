@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { JsonLd } from "@/components/json-ld";
 import { guides } from "@/lib/guides";
+import { absoluteUrl, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Guias de Saúde Infantil",
@@ -13,8 +15,28 @@ export const metadata: Metadata = {
 };
 
 export default function GuiasPage() {
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Guias de saude infantil",
+    itemListElement: guides.map((guide, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: absoluteUrl(`/guias/${guide.slug}`),
+      name: guide.title,
+    })),
+  };
+
   return (
     <main className="site-background min-h-screen pb-16">
+      <JsonLd data={itemListSchema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Inicio", path: "/" },
+          { name: "Guias", path: "/guias" },
+        ])}
+      />
+
       <section className="section-shell py-14 md:py-20">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--brand-600)]">
           Conteúdo para ranqueamento

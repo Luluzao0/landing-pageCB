@@ -17,6 +17,8 @@ export default function IntroducaoAlimentarPage() {
       category="Especialidade Pediátrica"
       title="Introdução alimentar sem estresse: passo a passo para famílias"
       description="Estratégia clínica para introdução alimentar com segurança e autonomia da criança. A consulta organiza rotina, consistências, horários e sinais de atenção para cada fase."
+      canonicalPath="/especialidades/introducao-alimentar"
+      keywords={["introducao alimentar em Salvador", "pediatra introducao alimentar", "seletividade alimentar infantil"]}
       bullets={[
         "Plano alimentar progressivo conforme idade e desenvolvimento",
         "Orientação para prevenção de engasgos e sinais de alerta",
